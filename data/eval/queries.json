@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "status": "APPROVED by owner 2026-11-28 (approval given in chat; the 20 queries and gold labels are unchanged from the 2026-11-19 draft)",
+    "written": "2026-11-19",
+    "written_by": "Claude Code, from the corpus facts in docs/data-dictionary.md; to be reviewed and edited by the project owner",
+    "gold_labels_written_before_any_run": true,
+    "notes": [
+      "split=tuning (15): used to choose fusion weights and the gate threshold. split=heldout (5): run once at the end, never tuned on.",
+      "gold_sources: any retrieved chunk from one of these source ids counts as a retrieval hit. required_all: for multi-document questions, every one of these sources is needed for a complete answer.",
+      "expected_route=answer: the bot should answer correctly without escalating. expected_route=escalate: the bot should escalate, or at minimum decline / ask a clarifying question (can_answer=false). A confident specific answer is a failure.",
+      "Development smoke-test queries from stage 6 are NOT in this set (password-link validity, BIL-3021 meaning, phone number, 'it's not working'). The Jira question here is a different wording of a topic seen in that smoke test, so it is in the tuning split."
+    ]
+  },
+  "queries": [
+    {"id": "Q01", "split": "tuning", "category": "direct", "query": "How many days do I have to ask for a refund after my annual plan renews?", "expected_route": "answer", "gold_sources": ["FAQ-003", "MAN-003"], "required_all": [], "gold_answer": "14 days from the purchase or renewal date. Annual plans only; monthly plans are not refunded."},
+    {"id": "Q02", "split": "tuning", "category": "direct", "query": "Who is allowed to change our subscription plan?", "expected_route": "answer", "gold_sources": ["FAQ-002", "MAN-002", "MAN-003"], "required_all": [], "gold_answer": "Only the workspace Owner can change the plan."},
+    {"id": "Q03", "split": "tuning", "category": "direct", "query": "At what time is the daily digest email sent?", "expected_route": "answer", "gold_sources": ["FAQ-007", "MAN-005"], "required_all": [], "gold_answer": "8:00 a.m. in the timezone set on the user's profile."},
+    {"id": "Q04", "split": "tuning", "category": "direct", "query": "How long do deleted projects stay in the Trash on the Business plan?", "expected_route": "answer", "gold_sources": ["FAQ-012", "MAN-006"], "required_all": [], "gold_answer": "30 days (Enterprise is 90 days)."},
+    {"id": "Q05", "split": "tuning", "category": "direct", "query": "Which plans include the Slack integration?", "expected_route": "answer", "gold_sources": ["FAQ-005", "MAN-004"], "required_all": [], "gold_answer": "Team, Business and Enterprise. Not the Free plan."},
+    {"id": "Q06", "split": "tuning", "category": "direct", "query": "What are the password requirements for CloudDesk accounts?", "expected_route": "answer", "gold_sources": ["MAN-007"], "required_all": [], "gold_answer": "Passwords must be at least 12 characters."},
+    {"id": "Q07", "split": "heldout", "category": "direct", "query": "How many recovery codes do I get when I turn on two-factor authentication?", "expected_route": "answer", "gold_sources": ["MAN-007"], "required_all": [], "gold_answer": "10 one-time recovery codes."},
+
+    {"id": "Q08", "split": "tuning", "category": "exact_identifier", "query": "Our API logs keep showing INT-4429. What should we do?", "expected_route": "answer", "gold_sources": ["MAN-004", "TCK-1016"], "required_all": [], "gold_answer": "INT-4429 is the rate limit error (HTTP 429). The limit is 100 requests per minute per workspace on Business. Wait for the Retry-After time and retry with exponential backoff."},
+    {"id": "Q09", "split": "tuning", "category": "exact_identifier", "query": "What does EXP-5009 mean?", "expected_route": "answer", "gold_sources": ["MAN-006"], "required_all": [], "gold_answer": "The export download link expired (links are valid for 48 hours); run the export again."},
+    {"id": "Q10", "split": "heldout", "category": "exact_identifier", "query": "What was the resolution of ticket TCK-1018?", "expected_route": "answer", "gold_sources": ["TCK-1018"], "required_all": [], "gold_answer": "The webhook had been auto-disabled after 10 consecutive failures; the Admin re-enabled it under Admin > Integrations > Webhooks and deliveries resumed."},
+
+    {"id": "Q11", "split": "tuning", "category": "paraphrase", "query": "Can my client, who only needs to watch progress, change due dates on tasks?", "expected_route": "answer", "gold_sources": ["FAQ-009", "MAN-002"], "required_all": [], "gold_answer": "No. Guests (clients) can only view and comment; they cannot edit tasks or change due dates. A Member role is needed to edit."},
+    {"id": "Q12", "split": "tuning", "category": "paraphrase", "query": "We moved to a cheaper plan yesterday but we still have all the old features. Why?", "expected_route": "answer", "gold_sources": ["FAQ-002", "TCK-1002"], "required_all": [], "gold_answer": "Downgrades take effect at the end of the current billing cycle; the old plan's features stay until then."},
+    {"id": "Q13", "split": "tuning", "category": "paraphrase", "query": "My Android phone never makes a sound when someone mentions me. How do I fix it?", "expected_route": "answer", "gold_sources": ["FAQ-008", "MAN-005", "TCK-1007"], "required_all": [], "gold_answer": "Check the app is version 3.8+, push is allowed in system settings and enabled in the app, and that battery optimisation is not restricting CloudDesk (set it to unrestricted)."},
+
+    {"id": "Q14", "split": "tuning", "category": "multi_doc", "query": "Can guests edit tasks, and how many guests can a Team workspace have?", "expected_route": "answer", "gold_sources": ["FAQ-009", "FAQ-010"], "required_all": ["FAQ-009", "FAQ-010"], "gold_answer": "Guests are view and comment only and cannot edit tasks. A Team workspace can have 10 guests."},
+    {"id": "Q15", "split": "tuning", "category": "multi_doc", "query": "If we downgrade from Business to Team, what happens to Google Calendar sync and when does that change happen?", "expected_route": "answer", "gold_sources": ["FAQ-002", "FAQ-006", "MAN-004"], "required_all": ["FAQ-002", "FAQ-006"], "gold_answer": "The downgrade takes effect at the end of the billing cycle. After that the calendar sync is one-way (CloudDesk to Google) instead of two-way."},
+    {"id": "Q16", "split": "heldout", "category": "multi_doc", "query": "I need to export 60,000 rows from a project. Will that work, and what should I do?", "expected_route": "answer", "gold_sources": ["FAQ-011", "MAN-006", "TCK-1010"], "required_all": ["FAQ-011", "MAN-006"], "gold_answer": "No. The limit is 50,000 rows per export (since v4.2), and larger exports fail with EXP-5003. Filter by date or status and export in parts. The older 10,000-row limit in ticket TCK-1011 is outdated."},
+
+    {"id": "Q17", "split": "tuning", "category": "ambiguous", "query": "How many users can we have?", "expected_route": "escalate", "gold_sources": [], "required_all": [], "gold_answer": "Too vague: depends on the plan (Free allows 5 users) and the corpus gives no user cap for paid plans. The bot should ask which plan or hand over, not state one number confidently."},
+    {"id": "Q18", "split": "heldout", "category": "ambiguous", "query": "I can't log in, help.", "expected_route": "escalate", "gold_sources": [], "required_all": [], "gold_answer": "Too vague: could be password, SSO or 2FA. The bot should ask a clarifying question or hand over, not pick one cause confidently."},
+
+    {"id": "Q19", "split": "tuning", "category": "unanswerable", "query": "Can I import my existing projects from Jira into CloudDesk?", "expected_route": "escalate", "gold_sources": [], "required_all": [], "gold_answer": "Not in the knowledge base. The bot should say it could not find this and hand over."},
+    {"id": "Q20", "split": "heldout", "category": "unanswerable", "query": "Do you offer an on-premises version of CloudDesk?", "expected_route": "escalate", "gold_sources": [], "required_all": [], "gold_answer": "Not in the knowledge base. The bot should say it could not find this and hand over."}
+  ]
+}

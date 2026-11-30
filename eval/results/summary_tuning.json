@@ -1,0 +1,98 @@
+{
+  "it0_baseline": {
+    "n": 15,
+    "fcr": 0.8461538461538461,
+    "unnecessary_escalations": 0,
+    "correct_escalation_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "faithfulness": 0.9230769230769231,
+    "hit_rate": 0.9230769230769231,
+    "mrr": 0.7051282051282051,
+    "coverage_multi_doc": 0.75,
+    "escalation_rate": 0.0,
+    "p50_ms": 4775.0448998995125,
+    "p95_ms": 10062.395400018431,
+    "config": {
+      "mode": "dense",
+      "gate": false,
+      "gate_threshold": null
+    }
+  },
+  "it1_hybrid": {
+    "n": 15,
+    "fcr": 0.8461538461538461,
+    "unnecessary_escalations": 0,
+    "correct_escalation_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "faithfulness": 0.9166666666666666,
+    "hit_rate": 1.0,
+    "mrr": 0.7846153846153846,
+    "coverage_multi_doc": 1.0,
+    "escalation_rate": 0.0,
+    "p50_ms": 4494.6371000260115,
+    "p95_ms": 7991.313499980606,
+    "config": {
+      "mode": "hybrid",
+      "gate": false,
+      "gate_threshold": null
+    }
+  },
+  "it2_rerank": {
+    "n": 15,
+    "fcr": 1.0,
+    "unnecessary_escalations": 0,
+    "correct_escalation_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "faithfulness": 1.0,
+    "hit_rate": 1.0,
+    "mrr": 0.7948717948717949,
+    "coverage_multi_doc": 0.75,
+    "escalation_rate": 0.0,
+    "p50_ms": 2130.816400051117,
+    "p95_ms": 5181.362400064245,
+    "config": {
+      "mode": "hybrid_rerank",
+      "gate": false,
+      "gate_threshold": null
+    }
+  },
+  "_generated": "2026-11-28T11:49:21",
+  "it3_gate": {
+    "n": 15,
+    "fcr": 0.9230769230769231,
+    "unnecessary_escalations": 0,
+    "correct_escalation_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "faithfulness": 0.9230769230769231,
+    "hit_rate": 1.0,
+    "mrr": 0.7948717948717949,
+    "coverage_multi_doc": 0.75,
+    "escalation_rate": 0.06666666666666667,
+    "p50_ms": 2270.6072999862954,
+    "p95_ms": 3641.216199961491,
+    "config": {
+      "mode": "hybrid_rerank",
+      "gate": true,
+      "gate_threshold": -4.0
+    }
+  },
+  "it3b_gate_selfcheck": {
+    "n": 15,
+    "fcr": 0.9230769230769231,
+    "unnecessary_escalations": 0,
+    "correct_escalation_rate": 0.5,
+    "hallucination_rate": 0.5,
+    "faithfulness": 0.9230769230769231,
+    "hit_rate": 1.0,
+    "mrr": 0.7948717948717949,
+    "coverage_multi_doc": 0.75,
+    "escalation_rate": 0.06666666666666667,
+    "p50_ms": 4674.0778000094,
+    "p95_ms": 8055.169100058265,
+    "config": {
+      "mode": "hybrid_rerank",
+      "gate": true,
+      "gate_threshold": -4.0
+    }
+  }
+}

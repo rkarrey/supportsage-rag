@@ -1,0 +1,5 @@
+{
+  "run_at": "2026-11-28T12:13:26",
+  "iterations": "it0_baseline,it1_hybrid,it2_rerank,it3_gate",
+  "gate_threshold": -3.0
+}

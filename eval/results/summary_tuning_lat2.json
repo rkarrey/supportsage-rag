@@ -1,0 +1,22 @@
+{
+  "it3_gate": {
+    "n": 15,
+    "fcr": 0.0,
+    "unnecessary_escalations": 1,
+    "correct_escalation_rate": 1.0,
+    "hallucination_rate": 0.0,
+    "faithfulness": null,
+    "hit_rate": 1.0,
+    "mrr": 0.7948717948717949,
+    "coverage_multi_doc": 0.75,
+    "escalation_rate": 0.2,
+    "p50_ms": 4945.221800007857,
+    "p95_ms": 10993.049000040628,
+    "config": {
+      "mode": "hybrid_rerank",
+      "gate": true,
+      "gate_threshold": -3.0
+    }
+  },
+  "_generated": "2026-11-28T12:18:35"
+}
